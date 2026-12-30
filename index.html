@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#19132e"><title>365 дней вместе ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@400;500;700&display=swap');
+:root{--pink:#ff83bd;--pale:#ffe0ef;--mint:#a7f3d0;--gold:#ffdf83;--bg:#19132e}
+*{box-sizing:border-box}body{margin:0;color:#fff4fb;font-family:Rubik,Arial,sans-serif;background:radial-gradient(ellipse at 50% 0,#65406f 0,#2c214a 38%,#151127 100%);min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:25px 25px}
+.pixel{font-family:"Press Start 2P",monospace;line-height:1.6}.wrap{width:min(980px,94vw);margin:auto;padding:20px 0 48px;position:relative}
+.hero{display:grid;grid-template-columns:1fr 240px;gap:22px;align-items:center;padding:18px 20px;background:#1a1530bd;border:2px solid #a86eaa;box-shadow:6px 6px 0 #0c0a19}
+h1{font-size:clamp(22px,5vw,36px);color:var(--pink);text-shadow:3px 3px #713c78;margin:10px 0}.tag{font-size:10px;color:var(--mint)}
+.lead{line-height:1.6;color:#ead9f2}.couple{width:100%;height:230px;object-fit:cover;object-position:center 25%;border:5px solid var(--pale);box-shadow:5px 5px 0 #8e4a8d;image-rendering:pixelated}
+.music{margin:18px 0 24px;padding:14px 16px;display:flex;align-items:center;gap:13px;background:#2c2049;border:2px solid #b779c1;box-shadow:4px 4px #0e0b1c}
+.music .noteicon{font-size:25px}.track{flex:1}.track b{display:block;color:var(--pale)}.track small{color:#c7a8d4}.music button,.action{background:var(--pink);color:#27142d;border:2px solid #ffd1e7;padding:10px 13px;font-weight:700;cursor:pointer}
+.music-status{font-size:11px;color:#cbb6d9;margin-top:5px}
+.title{text-align:center;color:var(--mint);font-size:11px;margin:26px 0 16px}
+.map{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.level{min-height:155px;text-align:left;padding:12px;background:linear-gradient(145deg,#3b2b58,#241c3d);border:2px solid #765786;box-shadow:4px 4px #0c0a19;color:#fff;border-radius:3px;cursor:pointer;position:relative}
+.level.open{border-color:var(--pink)}.level.final{border-color:var(--gold)}.level:disabled{opacity:.52;cursor:not-allowed;filter:grayscale(.45)}
+.num{font:9px "Press Start 2P";color:var(--mint);display:block;margin-bottom:10px}.date{font-size:12px;color:var(--gold);font-weight:700;display:block;margin-bottom:8px}.name{font-size:13px;line-height:1.35;font-weight:700}.lock{position:absolute;right:9px;top:8px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.gallery figure{margin:0;background:#ffedf5;padding:7px 7px 10px;color:#392440;box-shadow:4px 4px #0b0917;transform:rotate(-1deg)}.gallery figure:nth-child(even){transform:rotate(1.4deg)}.gallery img{width:100%;height:210px;object-fit:cover;display:block;image-rendering:auto}.gallery figcaption{text-align:center;font-size:11px;font-weight:700;padding-top:8px}
+.note{text-align:center;color:#cdbbd8;font-size:12px;line-height:1.6;max-width:620px;margin:18px auto}
+.modal{display:none;position:fixed;inset:0;background:#090714e8;z-index:5;align-items:center;justify-content:center;padding:16px}.modal.show{display:flex}.card{width:min(500px,100%);background:#2b2147;border:3px solid var(--pink);box-shadow:7px 7px #090714;padding:24px;text-align:center}.card h2{font-size:17px;color:var(--gold);line-height:1.5}.card p{line-height:1.7}.card .when{color:var(--mint);font-weight:700}.close{margin-top:12px}
+footer{text-align:center;color:#bba9cb;font-size:9px;margin-top:34px}
+@media(max-width:650px){.hero{grid-template-columns:1fr 115px;padding:13px;gap:12px}.couple{height:150px}.lead{font-size:13px}.map{grid-template-columns:repeat(2,1fr);gap:10px}.level{min-height:145px}.gallery{grid-template-columns:repeat(2,1fr)}.gallery img{height:180px}.pixel{letter-spacing:-.5px}}
+</style></head><body><div class="wrap">
+<header class="hero"><div><div class="tag pixel">PLAYER 1 + PLAYER 2</div><h1 class="pixel">365 ДНЕЙ<br>ВМЕСТЕ ❤️</h1><p class="lead">Маленькая игра о большой истории. Наши приключения, смешные моменты и дни, которые хочется сохранить навсегда.</p><div class="tag">Наша история начинается 1 февраля 2026</div></div><img class="couple" src="photos/pixel-couple.jpg" alt="Пиксельное фото нас двоих"></header>
+<section class="music"><div class="noteicon">♫</div><div class="track"><b>Потанцуй со мной</b><small>LOSTTOYLAND</small><div class="music-status" id="musicStatus">Добавь файл music.mp3 рядом с index.html, чтобы включить песню.</div></div><button id="musicBtn" onclick="toggleMusic()">▶</button><audio id="audio" preload="none" src="music.mp3"></audio></section>
+<main><h2 class="title pixel">♡ КАРТА НАШЕЙ ИСТОРИИ ♡</h2><div class="map" id="map"></div><p class="note">Каждый уровень — одна дата и одно воспоминание. Здесь нет правильных ответов. Есть только мы ❤️</p>
+<h2 class="title pixel">♡ НАШИ ФОТОМГНОВЕНИЯ ♡</h2><div class="gallery" id="gallery"></div></main>
+<footer class="pixel">MADE WITH LOVE · 2026</footer></div>
+<div class="modal" id="modal" onclick="if(event.target===this)closeLevel()"><div class="card"><div style="font-size:34px">💗</div><div class="tag pixel">LEVEL UNLOCKED</div><h2 id="modalTitle"></h2><div class="when" id="modalDate"></div><p id="modalText"></p><button class="action close pixel" onclick="closeLevel()">НАЗАД К КАРТЕ</button></div></div>
+<script>
+const memories=[
+["01.02.2026","Полка, которую мы всё ещё собираемся повесить","Как мы вместе решили поставить полку… и до сих пор ставим её."],
+["12.02.2026","Бар с неожиданным ценником","Как мы посетили бар, а утром ещё долго офигевали от цен."],
+["16.03.2026","День рождения любимой","Твой день рождения. Один из тех дней, которые хочется отмечать снова и снова."],
+["01.04.2026","Наш спортивный период","Как мы решили вместе ходить в спортзал. Правда, забросили это довольно быстро."],
+["10.05.2026","Праздник, толпа и тот самый ресторан","Как мы пришли на праздник, офигели от количества людей и попали в не самый удачный ресторан. Зато вместе."],
+["22.06.2026","Капитаны речной флотилии","Как мы катались по речушке на лодке и почувствовали себя настоящими капитанами корабля."],
+["24.06.2026","Хаски и первые парные вещи","Как мы познакомились с магазином «Хаски» и обзавелись нашими первыми парными вещами."],
+["06.09.2026","Мангал, работа и концерт","Как мы вместе стояли у мангала на мероприятии, где я работал, а потом попали на концерт Кристины Си."],
+["06.10.2026","День рождения на два города","Как мы отметили мой день рождения, растянув праздник сразу на два города."],
+["26.10.2026","Рождение SHAB","День, когда мы вместе начали развивать наш бренд. Пока не всё получается, но это наша общая история."],
+["12.11.2026","Возвращение домой","День, когда мы переехали обратно в родной город."],
+["31.12.2026","Новый год — новая глава","Наш Новый год в родном городе. Последний уровень этого путешествия — и начало ещё одной главы нашей истории."]
+];
+const captions=["Дождливый день под большим красным зонтом","Наш уютный момент","Маленькая ты — большая часть моей истории","Один из моих любимых кадров","Вместе у мангала"];
+function dateKey(s){let [d,m,y]=s.split(".").map(Number);return y*10000+m*100+d}
+function render(){const today=new Date();const key=today.getFullYear()*10000+(today.getMonth()+1)*100+today.getDate();const map=document.getElementById("map");map.innerHTML="";
+memories.forEach((m,i)=>{let open=dateKey(m[0])<=key;let b=document.createElement("button");b.className="level "+(open?"open ":"")+(i===11?"final":"");b.disabled=!open;b.innerHTML=`<span class="num">LEVEL ${String(i+1).padStart(2,"0")}</span><span class="date">${m[0]}</span><span class="name">${m[1]}</span><span class="lock">${open?"♡":"🔒"}</span>`;if(open)b.onclick=()=>openLevel(i);map.appendChild(b)})}
+function openLevel(i){let m=memories[i];modalTitle.textContent=m[1];modalDate.textContent=m[0];modalText.textContent=m[2];modal.classList.add("show")}
+function closeLevel(){modal.classList.remove("show")}
+function renderGallery(){gallery.innerHTML=captions.map((c,i)=>`<figure><img loading="lazy" src="photos/photo-${String(i+1).padStart(2,"0")}.jpg" alt="Наше фото ${i+1}"><figcaption>${c}</figcaption></figure>`).join("")}
+const audio=document.getElementById("audio"),btn=document.getElementById("musicBtn"),status=document.getElementById("musicStatus");
+function toggleMusic(){audio.play().then(()=>{btn.textContent="Ⅱ";status.textContent="Сейчас играет: Потанцуй со мной — LOSTTOYLAND"}).catch(()=>{status.textContent="Файл music.mp3 не найден. Положи MP3-файл песни рядом с index.html.";})}
+audio.onpause=()=>{btn.textContent="▶"};audio.onplay=()=>{btn.textContent="Ⅱ"};
+render();renderGallery();
+</script></body></html>
